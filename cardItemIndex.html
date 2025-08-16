@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- Bootstrap Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+
+    <!-- Font Amwesome Icon Link -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+</head>
+
+<body style="background-color: aliceblue;">
+
+    <h1 class="text-center  mt-5 ">Welcome to Cart 🛍️🛒 </h1>
+    <div id="showCartItem" class="mx-auto col-lg-8 my-5 d-flex justify-content-center gap-5 flex-wrap">
+        
+    </div>
+
+    <script>
+
+        const cartList = JSON.parse(localStorage.getItem('cartList')) || []
+    
+
+        if(cartList==null||cartList.length==0){
+               
+                document.querySelector('#showCartItem').innerHTML = `
+                <div class="text-center display-5 shadow m-5 my-5 p-5">Empty Cart 🛒</div> `
+                   
+        }else{
+            view_details()
+        }
+
+        function view_details(){
+
+            var output = ""
+
+            cartList.forEach((ele)=>{
+                output += `
+                
+                <div class="col-lg-5 ">
+            <div class="card shadow border-0 p-3">
+                <img src="${ele.url}"
+                    alt="" height="250px" style="object-fit:cover; object-position: center;">
+                <div class="card-body">
+                    <h2 class="text-center">${ele.product_name}</h2>
+                    <ul>
+                        <li><b>Category :</b> ${ele.dropdown}</li>
+                        <li><b>Description :</b> ${ele.description}</li>
+                        <li><b>Price :</b> ₹ ${ele.price}</li>
+                        <li><b>Quantity :</b> ${ele.count}</li>
+                        <li><b>Total :</b> <span style="color: red;">${ele.count * ele.price}</span></li>
+                    </ul>
+                    <div class="text-center">
+                        <button class="btn btn-danger" onclick="trans(${ele.id})">Remove</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+                
+                `
+            })
+        
+            document.querySelector('#showCartItem').innerHTML = output
+        }
+
+       
+    
+    function trans(id){
+        
+        if(confirm("Do you want to delete this cart item")){
+            const cartList = JSON.parse(localStorage.getItem('cartList')) || []
+            
+            const filterData = cartList.filter((ele)=>{
+                return ele.id !== id
+            })
+            
+            localStorage.setItem('cartList',JSON.stringify(filterData))
+        }
+        view_details()
+        location.reload()
+        
+    }
+           
+
+    </script>
+
+
+</body>
+
+</html>

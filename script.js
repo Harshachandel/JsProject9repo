@@ -25,7 +25,7 @@ document.querySelector('#blog').addEventListener('submit',(e)=>{
         dropdown : dropdown.value 
     }
     arr.push(newProduct)
-    console.log(newProduct);
+    // console.log(newProduct);
 
     localStorage.setItem('productList',JSON.stringify(arr))
 
@@ -92,20 +92,24 @@ function view_details(){
 
   function addTOcart(id){
     alert("Added to Your Cart Successfully !")  
+    
+    var arr = JSON.parse(localStorage.getItem('productList')) || []
     const cartList = JSON.parse(localStorage.getItem('cartList')) || []
 
+    console.log("id  = "+id)
     const s_product = arr.find((ele)=>{
         return ele.id == id
     })
 
-    console.log("existCart"+cartList);
-    console.log("s_product"+s_product);
-    
+    // console.log("cartList = "+cartList);
+    // console.log("s_product = "+s_product);
+    // console.log({...s_product})
+
     const existCart = cartList.find((ele)=>{
         return ele.id == id 
     })
 
-    console.log("existCart"+existCart);
+    console.log("existCart = "+existCart);
     
     if(existCart){
         existCart.count++
@@ -114,10 +118,12 @@ function view_details(){
         const newCart = {
             ...s_product, count:1
         }
+        console.log(newCart)
         cartList.push(newCart)
     }
 
     localStorage.setItem('cartList',JSON.stringify(cartList))
+    location.reload()
 
   }
 
@@ -153,11 +159,14 @@ function view_details(){
         //Suming count ex : 3+2 = 5
 
         const sum = total_count.reduce((acc,curr)=>{
+            console.log(acc)
+            console.log(curr)
             return acc + curr
         })
 
+        console.log("The sum is : "+sum)
+
         document.querySelector('#counting_cart').innerHTML = sum
-        
 
     }
 
